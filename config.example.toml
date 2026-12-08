@@ -1,0 +1,69 @@
+# G915 X LS TKL lighting (g915-lights). Save the file and the daemon picks up
+# the change within ~2 seconds; no restart needed.
+#
+# Colours: "#rrggbb"  ("#000000" = off)
+# Keys:    names like "W", "SPACE", "LEFT SHIFT", "F5", ",", "ESC", "LOGO"
+#          or groups: ALL, LETTERS, NUMBERS, FKEYS, ARROWS, MODIFIERS, MEDIA, WASD
+#          (see:  g915ctl keys)
+# In "paint", later lines win over earlier ones.
+
+[power]
+# On battery: dim after battery_idle seconds without typing, lights off after
+# battery_off seconds. While charging / on the cable, plugged_* applies
+# (0 = never).
+dim_percent  = 50
+battery_idle = 60
+battery_off  = 300
+plugged_idle = 0
+plugged_off  = 0
+
+# Used whenever no profile below matches.
+[default]
+base = "#99c1f1"
+paint = [
+  { color = "#33d17a", keys = ["LOGO"] },
+]
+
+# Profiles are checked top to bottom:
+#   when_running = process name(s): active while that program runs, even if
+#                  another window has focus (games that you alt-tab out of).
+#   when_focused = app id text(s): active while a window whose app id
+#                  contains this text has focus (see: g915ctl focus).
+# All "when_running" profiles take priority over "when_focused" ones.
+
+[[profile]]
+# Same keys and colours as the old valheim-keys.service setup.
+name = "Valheim"
+when_running = ["valheim.x86_64"]
+base = "#000000"
+paint = [
+  { color = "#0000ff", keys = ["W", "A", "S", "D", "SPACE", "LEFT SHIFT", "LEFT CTRL",
+                               "E", "Q", "R", "F", "G", "T", "V", "C", "X", "M", "TAB",
+                               ",", ".", "ESC", "ENTER", "F5",
+                               "1", "2", "3", "4", "5", "6", "7", "8"] },
+  { color = "#00ff00", keys = ["B"] },   # Quick Potion Slot key
+]
+# Live key colours written by the Quick Potion Slot mod (KEY=state per line).
+state_file = "~/.cache/valheim-keylights.txt"
+[profile.state_colors]
+ready          = "#ff0000"   # potion can be drunk
+active         = "#00ff00"   # effect / cooldown running
+empty          = "#000000"   # quick slot has no potion
+health_ready   = "#00ff00"
+health_active  = "#ff0000"
+power_ready    = "#00ff00"   # F: Forsaken power ready
+power_cooldown = "#ff0000"
+rested         = "#00ff00"   # Esc: Rested buff
+notrested      = "#ff0000"
+
+# Example of a focus-based profile (uncomment to use):
+# [[profile]]
+# name = "Browser"
+# when_focused = ["firefox"]
+# base = "#ff8800"
+
+# Mouse DPI, re-applied whenever the mouse connects or wakes (was done by Solaar).
+# Remove this section to leave the mouse alone.
+[mouse]
+name = "MX Vertical"
+dpi  = 1600

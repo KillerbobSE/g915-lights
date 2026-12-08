@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Keyboard Lighting
+Comment=G915 X LS TKL lighting settings
+Exec=@DIR@/bin/g915-tray --settings
+Icon=input-keyboard
+Categories=Settings;HardwareSettings;

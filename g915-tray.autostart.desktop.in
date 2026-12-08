@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Keyboard Lighting tray
+Exec=@DIR@/bin/g915-tray
+Icon=input-keyboard
+X-GNOME-Autostart-enabled=true
+NoDisplay=true

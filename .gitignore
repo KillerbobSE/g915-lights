@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+# local only: device serials and personal paths
+backup/

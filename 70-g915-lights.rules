@@ -1,0 +1,4 @@
+# g915-lights: let the logged-in user open Logitech HID++ devices (G915 X keyboard,
+# LIGHTSPEED / Unifying receivers, MX Vertical) without root. Replaces the rule
+# that came with Solaar.
+ACTION!="remove", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="046d", TAG+="uaccess"

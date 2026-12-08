@@ -1,0 +1,11 @@
+[Unit]
+Description=Light Valheim keys on the G915 while Valheim runs
+After=graphical-session.target
+
+[Service]
+ExecStart=/usr/bin/python3 -I %h/.local/bin/valheim-keys-daemon.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target
