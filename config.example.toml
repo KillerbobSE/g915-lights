@@ -29,6 +29,7 @@ paint = [
 #                  another window has focus (games that you alt-tab out of).
 #   when_focused = app id text(s): active while a window whose app id
 #                  contains this text has focus (see: g915ctl focus).
+#                  Start it with "=" to require the exact app id.
 # All "when_running" profiles take priority over "when_focused" ones.
 
 [[profile]]
@@ -55,6 +56,13 @@ power_ready    = "#00ff00"   # F: Forsaken power ready
 power_cooldown = "#ff0000"
 rested         = "#00ff00"   # Esc: Rested buff
 notrested      = "#ff0000"
+
+# The Steam client window (exact match, so Steam games whose app id is
+# "steam_app_<number>" don't turn green too).
+[[profile]]
+name = "Steam"
+when_focused = ["=steam"]
+base = "#00ff00"
 
 # Example of a focus-based profile (uncomment to use):
 # [[profile]]

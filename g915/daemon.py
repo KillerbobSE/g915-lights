@@ -272,7 +272,8 @@ class Daemon:
         app = (self.focused or "").lower()
         if app:
             for p in self.cfg.profiles:
-                if any(s in app for s in p.when_focused):
+                if any(app == s[1:] if s.startswith("=") else s in app
+                       for s in p.when_focused):
                     return p
         return self.cfg.default
 

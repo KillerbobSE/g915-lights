@@ -40,7 +40,8 @@ swap, receiver reconnect). Log line: `firmware had taken the lights back ...; re
 |---|---|
 | Default | static `#99c1f1`, logo green (`config.example.toml`) |
 | Valheim | while `valheim.x86_64` runs: same keys/colours as the old `valheim-keys.service`, plus live potion/Rested/Forsaken colours from `~/.cache/valheim-keylights.txt` (QuickPotionSlot mod). Back to default on exit. |
-| Per app | `when_focused` profiles follow the focused window (COSMIC Wayland protocols) |
+| Per app | `when_focused` profiles follow the focused window (COSMIC Wayland protocols); `"=id"` for an exact app id |
+| Steam | Steam client window focused: all keys green (`=steam`, so games aren't affected) |
 | Power | on battery: dim 50 % after 60 s, off after 300 s; on cable: never |
 | Mouse | keeps the MX Vertical at 1600 DPI (re-applied when it wakes/reconnects) |
 | Paths | USB cable (preferred) or LIGHTSPEED receiver, switches automatically |
